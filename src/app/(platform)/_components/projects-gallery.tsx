@@ -95,9 +95,9 @@ export function ProjectsGallery({
       </p>
 
       {visible.length > 0 ? (
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
           {visible.map((project, i) => (
-            <Reveal key={`${project.designerSlug}/${project.slug}`} delay={i * 60}>
+            <Reveal key={`${project.designerSlug}/${project.slug}`} delay={i * 60} className="h-full flex flex-col">
               <ProjectCard
                 project={project}
                 designerName={designerNames[project.designerSlug]}

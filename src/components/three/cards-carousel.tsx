@@ -193,15 +193,35 @@ function Card({ url, ...props }: CardProps) {
  * here: the carousel is client-only (ssr:false), so there's no server render to
  * mismatch against.
  */
-const CATALOGS: { prefix: string; count: number }[] = [
-  { prefix: "bedroom-01", count: 4 },
-  { prefix: "bedroom-02", count: 7 },
-  { prefix: "kitchen", count: 10 },
+const OFFICE_FLOORS = Array.from(
+  { length: 12 },
+  (_, i) => `/nikhil/the-working-floor/working-floor-${String(i + 1).padStart(2, "0")}.jpg`
+);
+
+const OFFICE_ROOMS = [
+  ...Array.from(
+    { length: 11 },
+    (_, i) => `/nikhil/the-working-floor/working-floor-${String(i + 13).padStart(2, "0")}.jpg`
+  ),
+  "/services/commercial/open-workspace.png",
+  "/services/commercial/meeting-room.png",
+  "/services/commercial/pods.png",
+  "/services/commercial/breakout.png",
 ];
 
-const BY_CATALOG = CATALOGS.map((c) =>
-  Array.from({ length: c.count }, (_, i) => `/gallery/${c.prefix}-${i + 1}.jpg`),
-);
+const RESIDENTIAL_IMAGES = [
+  ...Array.from({ length: 4 }, (_, i) => `/gallery/bedroom-01-${i + 1}.jpg`),
+  ...Array.from({ length: 7 }, (_, i) => `/gallery/bedroom-02-${i + 1}.jpg`),
+  ...Array.from({ length: 10 }, (_, i) => `/gallery/kitchen-${i + 1}.jpg`),
+  ...Array.from({ length: 6 }, (_, i) => `/ensio/yon/yon-0${i + 1}.jpg`),
+  ...Array.from({ length: 5 }, (_, i) => `/ensio/ichi/ichi-0${i + 1}.jpg`),
+];
+
+const BY_CATALOG = [
+  OFFICE_FLOORS,
+  OFFICE_ROOMS,
+  RESIDENTIAL_IMAGES,
+];
 
 const VISIBLE = 10;
 
@@ -214,12 +234,17 @@ function pickRandom<T>(pool: T[]): T {
   return pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
 }
 
-/** Five random renders, one from each catalog first, then filled from the rest. */
+/** Random renders, guaranteed from each catalog first, then filled from unique rest. */
 function pickCards(): string[] {
   const pools = BY_CATALOG.map((a) => [...a]);
-  const picks = pools.map(pickRandom); // one guaranteed per catalog
+  const picks: string[] = [];
+  pools.forEach((pool) => {
+    if (pool.length) picks.push(pickRandom(pool));
+  });
   const rest = pools.flat();
-  while (picks.length < VISIBLE && rest.length) picks.push(pickRandom(rest));
+  while (picks.length < VISIBLE && rest.length) {
+    picks.push(pickRandom(rest));
+  }
   // Shuffle so the guaranteed picks aren't locked to catalog order.
   for (let i = picks.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -234,7 +259,7 @@ function Carousel() {
   const count = cards.length;
   return cards.map((url, i) => (
     <Card
-      key={url}
+      key={`${url}-${i}`}
       url={url}
       position={[
         Math.sin((i / count) * Math.PI * 2) * RADIUS,

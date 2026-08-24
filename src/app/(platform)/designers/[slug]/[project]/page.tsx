@@ -79,21 +79,22 @@ export default async function ProjectCaseStudyPage({
         </Reveal>
       </section>
 
-      {/* Immersive 3D viewer — the centerpiece */}
+      {/* Immersive 3D viewer — 100% Full Viewport Width Edge-to-Edge */}
       {project.modelUrl && (
-        <section className="mx-auto max-w-6xl px-6 sm:px-10">
-          <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-b from-secondary/60 to-background">
+        <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] my-10 overflow-hidden bg-charcoal">
+          <div className="relative w-full h-[85svh] min-h-[640px] lg:h-[92svh] overflow-hidden">
             <ModelViewer
               src={project.modelUrl}
-              className="h-[60svh] min-h-100 w-full"
+              className="h-full w-full"
             />
-            <div className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-charcoal/80 px-4 py-2 text-xs text-ivory backdrop-blur">
-              <Hand className="size-3.5" />
-              Drag to orbit · scroll on the page to continue
+            <div className="pointer-events-none absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-full bg-charcoal/90 px-6 py-3 text-xs sm:text-sm font-medium text-ivory shadow-2xl backdrop-blur-md">
+              <Hand className="size-4" />
+              <span>Drag anywhere in 360° to look around · Scroll to zoom</span>
             </div>
-            <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-ivory/90 px-3 py-1 text-[0.7rem] font-medium tracking-wide text-charcoal backdrop-blur">
-              Live 3D render
-            </span>
+            <div className="absolute left-6 top-6 sm:left-10 sm:top-8 flex items-center gap-2.5 rounded-full bg-ivory/95 px-4 py-2 text-xs sm:text-sm font-medium tracking-wide text-charcoal shadow-lg backdrop-blur-md">
+              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>360° Google Maps View</span>
+            </div>
           </div>
         </section>
       )}

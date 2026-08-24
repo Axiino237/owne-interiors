@@ -7,7 +7,7 @@
 
 .section {
   position: relative;
-  height: calc(100vh + var(--card-count) * 80vh);
+  height: calc(100vh + var(--card-count) * 35vh);
   background: #0b0908;
 }
 

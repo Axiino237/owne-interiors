@@ -20,9 +20,9 @@ export function ProjectCard({
   return (
     <Link
       href={`/designers/${project.designerSlug}/${project.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-charcoal/5"
+      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border/60 bg-card transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-charcoal/5"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
         <Image
           src={project.cover}
           alt={project.title}
@@ -38,27 +38,33 @@ export function ProjectCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-6">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-accent">
           <span>{project.spaceType}</span>
           <span className="text-muted-foreground/50">·</span>
           <span className="text-muted-foreground">{project.year}</span>
         </div>
-        <h3 className="font-heading text-2xl leading-tight tracking-tight">
+        
+        <h3 className="mt-2.5 font-heading text-2xl leading-snug tracking-tight text-foreground line-clamp-2 min-h-[3.6rem] flex items-start">
           {project.title}
         </h3>
+        
         {designerName && (
-          <p className="text-xs text-muted-foreground">
+          <p className="mt-1 text-xs text-muted-foreground">
             by <span className="text-foreground/80">{designerName}</span>
           </p>
         )}
-        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
+        
+        <p className="mt-2.5 line-clamp-3 text-pretty text-sm leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-medium text-foreground">
-          View case study
-          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
+        
+        <div className="mt-auto pt-6 flex items-center justify-between border-t border-border/40">
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground group-hover:text-accent transition-colors">
+            View case study
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </div>
       </div>
     </Link>
   );

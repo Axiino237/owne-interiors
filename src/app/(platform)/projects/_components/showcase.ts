@@ -11,39 +11,51 @@ import type { ShowcaseItem } from "./scroll-spring-gallery";
  */
 export const showcaseItems: ShowcaseItem[] = [
   {
+    src: "/nikhil/the-working-floor/working-floor-01.jpg",
+    title: "Executive Boardroom & Core",
+    description: "Sculpted oak column, fluted timber & black steel glazing",
+    spaceType: "Office",
+  },
+  {
+    src: "/nikhil/the-working-floor/working-floor-04.jpg",
+    title: "The Open-Plan Collaboration Zone",
+    description: "Ergonomic linear benches with integrated biophilic greenery",
+    spaceType: "Workplace",
+  },
+  {
     src: "/showcase/01-living-gilded.jpg",
     title: "The Gilded Living Room",
     description: "Brass filigree, bouclé curves — Mumbai",
     spaceType: "Living",
   },
   {
+    src: "/nikhil/the-working-floor/working-floor-08.jpg",
+    title: "Acoustic Focus Pods & Telephone Booths",
+    description: "Sound-dampened booths for private calls & deep focus",
+    spaceType: "Office",
+  },
+  {
+    src: "/nikhil/the-working-floor/working-floor-19.jpg",
+    title: "The Social Breakout & Terrazzo Pantry",
+    description: "Green herringbone tiles, terrazzo counters & timber raft ceilings",
+    spaceType: "Commercial",
+  },
+  {
+    src: "/nikhil/the-working-floor/working-floor-12.jpg",
+    title: "Director's Corner Suite",
+    description: "Custom fluted joinery, tan leather chairs & backlit display niches",
+    spaceType: "Office",
+  },
+  {
+    src: "/nikhil/the-working-floor/working-floor-03.jpg",
+    title: "Acoustic Glass Conference Suite",
+    description: "Smart presentation screen with ambient perimeter cove lighting",
+    spaceType: "Meeting",
+  },
+  {
     src: "/showcase/02-lounge-neon.jpg",
-    title: "After Hours Lounge",
+    title: "After Hours Executive Lounge",
     description: "Ribbed ceiling, neon and velvet — Andheri",
     spaceType: "Hospitality",
-  },
-  {
-    src: "/showcase/03-bedroom-panelled.jpg",
-    title: "The Panelled Bedroom",
-    description: "Warm veneer and low pendant light",
-    spaceType: "Bedroom",
-  },
-  {
-    src: "/showcase/04-dining-marble.jpg",
-    title: "Marble & Millwork",
-    description: "An open dining wall that holds the evening",
-    spaceType: "Dining",
-  },
-  {
-    src: "/showcase/05-lounge-afterhours.jpg",
-    title: "The Long Room",
-    description: "Banquette seating under a lit canopy",
-    spaceType: "Hospitality",
-  },
-  {
-    src: "/showcase/06-bedroom-daylight.jpg",
-    title: "Morning Side Bedroom",
-    description: "Full-height joinery, nothing left on show",
-    spaceType: "Bedroom",
   },
 ];

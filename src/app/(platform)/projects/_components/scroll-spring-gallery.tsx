@@ -31,8 +31,6 @@ const SPRING = { stiffness: 75, damping: 18, mass: 0.75 } as const;
  * hold at the end, where the last card sits centre stage before the section
  * releases the scroll.
  */
-const REEL = 0.9;
-
 type FloatingCardProps = {
   item: ShowcaseItem;
   index: number;
@@ -43,10 +41,8 @@ type FloatingCardProps = {
 };
 
 /**
- * One card in the reel. Every transform is a keyframe track over the same three
- * scroll positions — enter (below, tilted, off to one side), centre (upright and
- * enlarged), exit (lifted up and away) — then run through a spring so the card
- * overshoots and settles instead of tracking the scrollbar rigidly.
+ * One card in the reel. Every card smoothly enters, holds focus, and exits
+ * so the reel effortlessly hands over scroll to the rest of the page.
  */
 function FloatingCard({
   item,
@@ -55,43 +51,33 @@ function FloatingCard({
   progress,
   drift,
 }: FloatingCardProps) {
-  const sectionSize = REEL / total;
-  const start = index * sectionSize;
-  const enter = Math.max(0, start - 0.1);
-  const centre = start + sectionSize * 0.85;
-  const end = Math.min(start + 0.4, 1);
+  const sectionSize = 1 / total;
+  
+  const enter = Math.max(0, (index - 0.25) * sectionSize);
+  const centre = (index + 0.35) * sectionSize;
+  const exit = Math.min(1, (index + 0.95) * sectionSize);
 
-  const range = [enter, centre, end];
+  const range = [enter, centre, exit];
 
   // Alternate which side each card swings in from.
   const dir = index % 2 === 0 ? 1 : -1;
-  // Rotation reads the same at any width; only the sideways travel is scaled.
   const swing = dir * drift;
 
-  /**
-   * The last card never exits — it parks centre stage for the hold at the end
-   * of the reel, so the section releases on an image rather than an empty
-   * stage. Every track therefore ends on its centre value instead of its exit.
-   */
-  const isLast = index === total - 1;
-  const track = (enterVal: number, centreVal: number, exitVal: number) =>
-    [enterVal, centreVal, isLast ? centreVal : exitVal] as number[];
-
-  const rawY = useTransform(progress, range, track(500, 0, -500));
+  const rawY = useTransform(progress, range, [380, 0, -420]);
   const rawX = useTransform(
     progress,
     range,
-    track(swing * 260, swing * 55, swing * -170),
+    [swing * 180, swing * 25, swing * -130],
   );
-  const rawScale = useTransform(progress, range, track(0.65, 1.06, 0.78));
-  const rawRotateX = useTransform(progress, range, track(28, 0, -22));
-  const rawRotateY = useTransform(progress, range, track(dir * 32, dir * -4, dir * -25));
-  const rawRotateZ = useTransform(progress, range, track(dir * 10, dir * -2, dir * -8));
+  const rawScale = useTransform(progress, range, [0.75, 1.02, 0.78]);
+  const rawRotateX = useTransform(progress, range, [18, 0, -15]);
+  const rawRotateY = useTransform(progress, range, [dir * 22, dir * -2, dir * -16]);
+  const rawRotateZ = useTransform(progress, range, [dir * 6, 0, dir * -5]);
 
   const opacity = useTransform(
     progress,
-    isLast ? [enter, centre] : [enter, centre, end - 0.03, end],
-    isLast ? [0, 1] : [0, 1, 1, 0],
+    [enter, Math.max(enter, centre - sectionSize * 0.28), Math.min(exit, centre + sectionSize * 0.28), exit],
+    [0, 1, 1, 0],
   );
 
   const y = useSpring(rawY, SPRING);
@@ -107,20 +93,19 @@ function FloatingCard({
       style={{ x, y, scale, rotateX, rotateY, rotateZ, opacity, zIndex: index + 1 }}
     >
       <div className={styles.cardGlow} />
-      <CardFace item={item} index={index} priority={index === 0} />
+      <CardFace item={item} index={index} priority={true} />
     </motion.article>
   );
 }
 
-/** The card's visual content, shared by the animated and reduced-motion trees. */
 function CardFace({
   item,
   index,
-  priority,
+  priority = true,
 }: {
   item: ShowcaseItem;
   index: number;
-  priority: boolean;
+  priority?: boolean;
 }) {
   return (
     <div className={styles.imageWrapper}>
@@ -130,7 +115,8 @@ function CardFace({
         fill
         sizes="(max-width: 768px) 86vw, 620px"
         className={styles.image}
-        priority={priority}
+        priority={true}
+        loading="eager"
       />
 
       <div className={styles.imageOverlay} />
@@ -283,10 +269,23 @@ function AnimatedReel({ items }: { items: ShowcaseItem[] }) {
           ))}
         </div>
 
-        <div className={styles.scrollIndicator}>
+        <button
+          type="button"
+          onClick={() => {
+            const el = sectionRef.current;
+            if (el) {
+              window.scrollTo({
+                top: el.offsetTop + el.offsetHeight,
+                behavior: "smooth",
+              });
+            }
+          }}
+          className={styles.scrollIndicator}
+          aria-label="Scroll to full catalogue"
+        >
           <span />
-          Scroll
-        </div>
+          Scroll to Explore ↓
+        </button>
 
         <div className={styles.progressRail}>
           <motion.div

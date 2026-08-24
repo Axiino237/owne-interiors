@@ -1,8 +1,10 @@
+"use client";
+
+import { motion } from "motion/react";
 import { Reveal } from "@/components/reveal";
 
 /**
- * How it works — the studio journey as a numbered timeline, modelled on
- * Bonito's process ribbon. A connecting rule threads the steps on desktop.
+ * How it works — the studio journey as a numbered timeline with animated steps.
  */
 const STEPS: { step: string; title: string; copy: string }[] = [
   {
@@ -42,22 +44,42 @@ export function ProcessSection() {
 
         <div className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {/* connecting rule on desktop */}
-          <div className="pointer-events-none absolute inset-x-0 top-5 hidden h-px bg-border lg:block" />
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+            style={{ originX: 0 }}
+            className="pointer-events-none absolute inset-x-0 top-5 hidden h-px bg-linear-to-r from-accent/30 via-border to-accent/30 lg:block"
+          />
           {STEPS.map((s, i) => (
-            <Reveal key={s.step} delay={i * 100} className="relative">
-              <div className="relative z-10 flex size-10 items-center justify-center rounded-full border border-border bg-background font-mono text-sm text-walnut">
+            <motion.div
+              key={s.step}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.6,
+                delay: i * 0.15,
+                ease: [0.21, 0.47, 0.32, 0.98],
+              }}
+              whileHover={{ y: -4 }}
+              className="relative group p-4 -m-4 rounded-2xl transition-colors duration-300 hover:bg-background/60"
+            >
+              <div className="relative z-10 flex size-10 items-center justify-center rounded-full border border-border bg-background font-mono text-sm text-walnut shadow-xs transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground group-hover:shadow-md">
                 {s.step}
               </div>
-              <h3 className="mt-6 text-lg font-medium tracking-tight">
+              <h3 className="mt-6 text-lg font-medium tracking-tight text-foreground group-hover:text-accent transition-colors duration-300">
                 {s.title}
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 {s.copy}
               </p>
-            </Reveal>
+            </motion.div>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

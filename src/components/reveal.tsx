@@ -1,68 +1,45 @@
 "use client";
 
 import * as React from "react";
-
+import { motion, type HTMLMotionProps } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /**
- * Fades + lifts its children into view the first time they cross the viewport.
- * Respects prefers-reduced-motion (renders visible immediately). Kept dependency
- * free — a single IntersectionObserver, unobserved after the first reveal.
+ * High-performance Framer Motion Reveal component.
+ * Delivers buttery smooth, luxury easing with optional delay and direction.
  */
+interface RevealProps extends HTMLMotionProps<"div"> {
+  children?: React.ReactNode;
+  className?: string;
+  delay?: number;
+  duration?: number;
+  yOffset?: number;
+}
+
 export function Reveal({
-  as,
+  children,
   className,
   delay = 0,
-  children,
+  duration = 0.75,
+  yOffset = 28,
   ...props
-}: React.ComponentProps<"div"> & {
-  as?: React.ElementType;
-  delay?: number;
-}) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const Tag: any = as ?? "div";
-  const ref = React.useRef<HTMLElement | null>(null);
-  const [shown, setShown] = React.useState(false);
-
-  React.useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setShown(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setShown(true);
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
+}: RevealProps) {
   return (
-    <Tag
-      ref={ref}
-      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
-      className={cn(
-        "transition-all duration-700 ease-out will-change-[opacity,transform] motion-reduce:transition-none",
-        shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-        className,
-      )}
+    <motion.div
+      initial={{ opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{
+        duration,
+        delay: delay > 0 ? delay / 1000 : 0,
+        ease: [0.21, 0.47, 0.32, 0.98],
+      }}
+      className={cn("will-change-[transform,opacity]", className)}
       {...props}
     >
       {children}
-    </Tag>
+    </motion.div>
   );
 }
+
+

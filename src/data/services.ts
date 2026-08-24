@@ -234,9 +234,15 @@ const services: Service[] = [
       "Vendor management and snagging",
     ],
     gallery: [
+      "/nikhil/the-working-floor/working-floor-01.jpg",
       "/services/commercial/open-workspace.png",
+      "/nikhil/the-working-floor/working-floor-12.jpg",
       "/services/commercial/meeting-room.png",
+      "/nikhil/the-working-floor/working-floor-08.jpg",
+      "/services/commercial/breakout.png",
       "/services/commercial/pods.png",
+      "/nikhil/the-working-floor/working-floor-04.jpg",
+      "/nikhil/the-working-floor/working-floor-19.jpg",
     ],
     faqs: [
       {

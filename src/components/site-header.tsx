@@ -40,6 +40,7 @@ type NavChild = { label: string; href: string; description: string };
 type NavLink = { label: string; href: string; children?: NavChild[] };
 
 const NAV_LINKS: NavLink[] = [
+  { label: "Home", href: "/" },
   { label: "Explore", href: "/projects" },
   { label: "Designers", href: "/designers" },
   {

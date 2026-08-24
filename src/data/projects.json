@@ -382,5 +382,105 @@
     ],
     "brief": "A single office floor with glazing on two sides and one structural column in the middle of it. The brief was to give a growing team cabins, a boardroom, focus pods and a place to eat — without a single one of them blocking the daylight or the view.",
     "notes": "Everything solid was pushed inward and everything transparent was pushed outward. The MD cabin and the boardroom are built in black-framed glass so the window line stays continuous from any desk, and the open workstations sit right against the glazing where the light is best.\n\nThe column in the middle became the anchor rather than the problem — wrapped in sculpted oak that flares as it meets the ceiling, with a ribbon of light curving around it and a soft-seating cluster at its base. Acoustic pods and a red banquette booth sit just off it, so a call or a two-person conversation never has to travel to a meeting room.\n\nThe pantry is the one place the palette raises its voice: green herringbone tile, a terrazzo high table and orange stools under a timber-slat ceiling. Cabins get the quieter version of the same story — backlit display niches, fluted panelling, and a washroom in warm beige stone that carries the same daylight all the way to the back of the plate."
+  },
+  {
+    "slug": "lumina-corporate-headquarters",
+    "designerSlug": "nikhil",
+    "title": "Lumina Corporate Headquarters",
+    "summary": "An agile enterprise workspace engineered for modern teams — open collaborative benches, glass conference suites, biophilic integration and a vibrant terrazzo social hub.",
+    "year": 2025,
+    "location": "BKC, Mumbai",
+    "spaceType": "Office",
+    "style": "Modern Enterprise",
+    "cover": "/services/commercial/open-workspace.png",
+    "images": [
+      "/services/commercial/open-workspace.png",
+      "/services/commercial/meeting-room.png",
+      "/services/commercial/pods.png",
+      "/services/commercial/breakout.png",
+      "/nikhil/the-working-floor/working-floor-02.jpg",
+      "/nikhil/the-working-floor/working-floor-03.jpg",
+      "/nikhil/the-working-floor/working-floor-04.jpg",
+      "/nikhil/the-working-floor/working-floor-05.jpg",
+      "/nikhil/the-working-floor/working-floor-06.jpg",
+      "/nikhil/the-working-floor/working-floor-07.jpg"
+    ],
+    "materials": [
+      {
+        "name": "Natural White Oak",
+        "swatch": "#D1B38C",
+        "note": "Workstation bench tops and acoustic ceiling baffles."
+      },
+      {
+        "name": "Matte Black Aluminum",
+        "swatch": "#1C1C1E",
+        "note": "Acoustic glass partitions and architectural task tracks."
+      },
+      {
+        "name": "Sage Green Felt",
+        "swatch": "#78866B",
+        "note": "Sound-absorbing desk privacy screens and phone booth walls."
+      },
+      {
+        "name": "Speckled Terrazzo",
+        "swatch": "#E2DDD5",
+        "note": "Central cafeteria island and high-traffic circulation spine."
+      },
+      {
+        "name": "Oatmeal Bouclé",
+        "swatch": "#E5DEC9",
+        "note": "Town-hall lounge sofas and ergonomic visitor pods."
+      }
+    ],
+    "brief": "A high-growth tech brand needed a 12,000 sq ft headquarters balancing open collaboration, acoustic privacy, and an impressive front-of-house for global partners.",
+    "notes": "Zoned with an acoustic gradient: active social café and town hall at the entrance, transitioning to dynamic team neighbourhoods, and concluding with quiet focus pods and private executive chambers.\n\nNatural daylight is preserved across 92% of regular work desks by situating enclosed boardrooms along the core, enclosed in double-glazed acoustic glass walls."
+  },
+  {
+    "slug": "nexus-executive-suites",
+    "designerSlug": "nikhil",
+    "title": "Nexus Executive Suites & Pods",
+    "summary": "A leadership suite with fluted wall panelling, custom executive desks, dedicated phone pods and integrated conference technology.",
+    "year": 2025,
+    "location": "Lower Parel, Mumbai",
+    "spaceType": "Office",
+    "style": "Contemporary Luxury Workplace",
+    "cover": "/nikhil/the-working-floor/working-floor-12.jpg",
+    "images": [
+      "/nikhil/the-working-floor/working-floor-12.jpg",
+      "/nikhil/the-working-floor/working-floor-08.jpg",
+      "/nikhil/the-working-floor/working-floor-09.jpg",
+      "/nikhil/the-working-floor/working-floor-10.jpg",
+      "/nikhil/the-working-floor/working-floor-11.jpg",
+      "/nikhil/the-working-floor/working-floor-13.jpg",
+      "/nikhil/the-working-floor/working-floor-14.jpg",
+      "/nikhil/the-working-floor/working-floor-16.jpg",
+      "/nikhil/the-working-floor/working-floor-17.jpg",
+      "/nikhil/the-working-floor/working-floor-18.jpg",
+      "/nikhil/the-working-floor/working-floor-21.jpg"
+    ],
+    "materials": [
+      {
+        "name": "Smoked Walnut",
+        "swatch": "#4A3B32",
+        "note": "Fluted wall joinery and bespoke boardroom table."
+      },
+      {
+        "name": "Cognac Leather",
+        "swatch": "#9E5B32",
+        "note": "Ergonomic executive chairs and lounge seating."
+      },
+      {
+        "name": "Brushed Champagne Brass",
+        "swatch": "#CBB279",
+        "note": "Hardware, cove trims and custom linear pendants."
+      },
+      {
+        "name": "Acoustic Charcoal Rib",
+        "swatch": "#2A2B2E",
+        "note": "Sound-absorbing rear walls for video conferencing."
+      }
+    ],
+    "brief": "Design private leadership suites and high-focus breakout zones that convey quiet authority while integrating state-of-the-art hybrid meeting acoustics.",
+    "notes": "Every surface was detailed to control reverberation: fluted timber diffusers, upholstered wall insets, and concealed acoustic ceiling membranes."
   }
 ]
