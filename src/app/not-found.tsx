@@ -26,12 +26,12 @@ export default function NotFound() {
           aria-label="The First Step Interiors — home"
         >
           <Image
-            src="/logo/studio_s_mark_transparent_walnut.png"
+            src="/logo/logo.png"
             alt="The First Step Interiors"
-            width={44}
+            width={48}
             height={48}
             priority
-            className="h-8 w-auto"
+            className="h-9 w-auto object-contain"
           />
         </Link>
 

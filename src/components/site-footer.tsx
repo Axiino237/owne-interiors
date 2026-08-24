@@ -87,18 +87,18 @@ export function SiteFooter() {
               aria-label="The First Step Interiors — home"
             >
               <Image
-                src="/logo/studio_s_mark_transparent_dark_background_version.png"
+                src="/logo/logo.png"
                 alt="The First Step Interiors"
-                width={44}
+                width={48}
                 height={48}
-                className="h-9 w-auto"
+                className="h-10 w-auto object-contain"
               />
               <span className="flex flex-col leading-none">
-                <span className="text-lg font-medium tracking-[0.16em]">
-                  THE FIRST STEP
+                <span className="text-lg font-medium tracking-[0.14em]">
+                  THE FIRST STEP INTERIORS
                 </span>
-                <span className="mt-1 text-[0.6rem] uppercase tracking-[0.26em] text-ivory/50">
-                  Interiors + 3D Studio
+                <span className="mt-1 text-[0.6rem] uppercase tracking-[0.24em] text-ivory/50">
+                  Design + 3D Visualization Studio
                 </span>
               </span>
             </Link>

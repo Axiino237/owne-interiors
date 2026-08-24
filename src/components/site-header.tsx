@@ -95,7 +95,7 @@ const NAV_LINKS: NavLink[] = [
 export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-30 px-4 pt-4 sm:px-6 sm:pt-5">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-10 rounded-full border border-border/60 bg-beige/80 px-6 py-2.5 shadow-lg shadow-charcoal/5 backdrop-blur-md sm:px-8 sm:py-2.5 lg:gap-16">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-10 rounded-full border border-white/10 bg-[#001a12] px-6 py-2.5 shadow-2xl shadow-black/40 sm:px-8 sm:py-2.5 lg:gap-16">
         {/* Home — logo mark + wordmark */}
         <Link
           href="/"
@@ -103,19 +103,19 @@ export function SiteHeader() {
           aria-label="The First Step Interiors — home"
         >
           <Image
-            src="/logo/studio_s_mark_transparent_walnut.png"
+            src="/logo/logo2.png"
             alt="The First Step Interiors"
-            width={44}
+            width={72}
             height={48}
             priority
-            className="h-7 w-auto transition-transform duration-300 group-hover:-translate-y-0.5"
+            className="h-8.5 w-auto object-contain transition-transform duration-300 group-hover:-translate-y-0.5"
           />
           <span className="hidden flex-col leading-none sm:flex">
-            <span className="text-sm font-medium tracking-[0.05em] text-foreground">
-              The First Step
+            <span className="text-sm font-semibold tracking-[0.03em] text-foreground">
+              The First Step Interiors
             </span>
             <span className="mt-0.5 text-[0.65rem] tracking-[0.02em] text-muted-foreground">
-              Interiors & 3D Studio
+              Design & 3D Visualization Studio
             </span>
           </span>
         </Link>
