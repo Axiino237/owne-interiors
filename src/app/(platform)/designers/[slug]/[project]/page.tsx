@@ -27,7 +27,7 @@ export async function generateMetadata({
   const project = getProject(slug, projectSlug);
   if (!project) return {};
   return {
-    title: `${project.title} — Rumiva`,
+    title: `${project.title} — The First Step Interiors`,
     description: project.summary,
     openGraph: { images: [project.cover] },
   };

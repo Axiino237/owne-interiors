@@ -23,11 +23,11 @@ export default function NotFound() {
         <Link
           href="/"
           className="flex items-center gap-2.5"
-          aria-label="Rumiva — home"
+          aria-label="The First Step Interiors — home"
         >
           <Image
             src="/logo/studio_s_mark_transparent_walnut.png"
-            alt="Rumiva"
+            alt="The First Step Interiors"
             width={44}
             height={48}
             priority

@@ -9,7 +9,7 @@ import { ScrollSpringGallery } from "./_components/scroll-spring-gallery";
 import { showcaseItems } from "./_components/showcase";
 
 export const metadata: Metadata = {
-  title: "Projects — Rumiva",
+  title: "Projects — The First Step Interiors",
   description:
     "Every space we've designed, explorable in immersive 3D. Filter by room type and walk through the ones that feel like home.",
 };

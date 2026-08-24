@@ -14,9 +14,9 @@ import {
 import { ServiceIcon } from "./_components/service-icon";
 
 export const metadata: Metadata = {
-  title: "Services — Rumiva Interior Design Studio",
+  title: "Services — The First Step Interiors",
   description:
-    "Residential interiors, commercial spaces, 3D visualization and design consultation — four ways to work with Rumiva, every one of them seen in 3D before it is built.",
+    "Residential interiors, commercial spaces, 3D visualization and design consultation — four ways to work with The First Step Interiors, every one of them seen in 3D before it is built.",
   alternates: { canonical: "/services" },
 };
 

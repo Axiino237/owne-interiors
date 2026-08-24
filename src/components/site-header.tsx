@@ -100,11 +100,11 @@ export function SiteHeader() {
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-2.5"
-          aria-label="Rumiva — home"
+          aria-label="The First Step Interiors — home"
         >
           <Image
             src="/logo/studio_s_mark_transparent_walnut.png"
-            alt="Rumiva"
+            alt="The First Step Interiors"
             width={44}
             height={48}
             priority
@@ -112,10 +112,10 @@ export function SiteHeader() {
           />
           <span className="hidden flex-col leading-none sm:flex">
             <span className="text-sm font-medium tracking-[0.05em] text-foreground">
-              Rumiva
+              The First Step
             </span>
-            <span className="mt-0.5 text-[0.65rem]  tracking-[0.02em] text-muted-foreground">
-              Interior Design Studio
+            <span className="mt-0.5 text-[0.65rem] tracking-[0.02em] text-muted-foreground">
+              Interiors & 3D Studio
             </span>
           </span>
         </Link>
@@ -196,7 +196,7 @@ function MobileNav() {
       </SheetTrigger>
       <SheetContent side="right" className="w-80 gap-0">
         <SheetHeader>
-          <SheetTitle className="tracking-[0.3em]">RUMIVA</SheetTitle>
+          <SheetTitle className="tracking-[0.15em] text-sm">THE FIRST STEP INTERIORS</SheetTitle>
         </SheetHeader>
 
         <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 pb-4">

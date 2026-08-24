@@ -37,7 +37,7 @@ export async function generateMetadata({
   const designer = getDesigner(slug);
   if (!designer) return {};
   return {
-    title: `${designer.studioName} — ${designer.name} · Rumiva`,
+    title: `${designer.studioName} — ${designer.name} · The First Step Interiors`,
     description: designer.tagline,
   };
 }

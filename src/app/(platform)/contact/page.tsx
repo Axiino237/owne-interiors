@@ -5,28 +5,28 @@ import { Reveal } from "@/components/reveal";
 import { ContactForm } from "./_components/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact — Rumiva Interior Design Studio",
+  title: "Contact — The First Step Interiors",
   description:
-    "Get in touch with Rumiva for residential interiors, commercial spaces, 3D visualization, and design consultations in Bengaluru.",
+    "Get in touch with The First Step Interiors for residential interiors, commercial spaces, 3D visualization, and design consultations in Chennai.",
 };
 
 const CONTACT_INFO = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 1800 000 000",
-    href: "tel:+911800000000",
+    value: "+91 44 3153 6968",
+    href: "tel:+914431536968",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "hello@rumiva.in",
-    href: "mailto:hello@rumiva.in",
+    value: "vijaydirector@umshiv.com",
+    href: "mailto:vijaydirector@umshiv.com",
   },
   {
     icon: MapPin,
     label: "Studio",
-    value: "Design Studio, Indiranagar\nBengaluru, 560038",
+    value: "Flat No. 27, 1st Street, Kothari Nagar\nRamapuram, Chennai 600089",
     href: "#",
   },
   {

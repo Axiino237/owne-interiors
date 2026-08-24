@@ -30,7 +30,7 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return {};
   return {
-    title: `${service.name} — Rumiva`,
+    title: `${service.name} — The First Step Interiors`,
     description: service.summary,
     alternates: { canonical: `/services/${service.slug}` },
   };

@@ -8,9 +8,9 @@ import { ApproachSteps } from "@/components/approach-steps";
 import { FounderCard, type Founder } from "./_components/founder-card";
 
 export const metadata: Metadata = {
-  title: "About — Rumiva Interior Design Studio",
+  title: "About — The First Step Interiors",
   description:
-    "Rumiva is an interior design studio with a visualization engine at its core — founded by an interior designer and a software engineer. Our story, our process, and notes from the studio.",
+    "The First Step Interiors is an interior design studio with a visualization engine at its core — founded by an interior designer and a software engineer. Our story, our process, and notes from the studio.",
   alternates: { canonical: "/about" },
 };
 
@@ -34,7 +34,7 @@ const FOUNDERS: Founder[] = [
     role: "Co-founder · Software Engineer",
     image: "/team/hitesh-solanki.jpg",
     owns: ["3D pipeline", "Real-time walkthroughs", "Platform", "Tooling"],
-    bio: "Hitesh builds the part you walk through. Every Rumiva project ships as an explorable model, and the pipeline behind it — geometry, lighting, true-scale materials, and the real-time viewer in your browser — is his.\n\nHe came to interiors sideways, from software, and kept the standards: if a client can't open their home on a phone in a few seconds and move through it without instructions, it isn't finished. Visualization stays in-house for exactly that reason.",
+    bio: "Hitesh builds the part you walk through. Every The First Step Interiors project ships as an explorable model, and the pipeline behind it — geometry, lighting, true-scale materials, and the real-time viewer in your browser — is his.\n\nHe came to interiors sideways, from software, and kept the standards: if a client can't open their home on a phone in a few seconds and move through it without instructions, it isn't finished. Visualization stays in-house for exactly that reason.",
     link: { href: "/projects", label: "Explore the 3D projects" },
   },
 ];
@@ -121,13 +121,13 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
           <Reveal className="space-y-5">
             <p className="text-xs uppercase tracking-[0.3em] text-accent">
-              About Rumiva
+              About The First Step Interiors
             </p>
             <h1 className="max-w-3xl text-balance font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
               We bring spaces to life before they are built.
             </h1>
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              Rumiva is an interior design studio with a visualization engine at
+              The First Step Interiors is an interior design studio with a visualization engine at
               its core — founded by an interior designer and a software
               engineer who got tired of asking people to imagine.
             </p>
@@ -159,7 +159,7 @@ export default function AboutPage() {
               <div className="relative aspect-4/5 overflow-hidden rounded-3xl">
                 <Image
                   src="/gallery/bedroom-02-1.jpg"
-                  alt="A Rumiva bedroom interior"
+                  alt="The First Step Interiors bedroom design"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-cover"
@@ -183,7 +183,7 @@ export default function AboutPage() {
                   hold a space in your head, and almost nobody can.
                 </p>
                 <p>
-                  That gap is where Rumiva began. One of us kept designing
+                  That gap is where The First Step Interiors began. One of us kept designing
                   rooms; the other kept building software. Between the two, the
                   fix was obvious: stop asking clients to imagine, and hand them
                   the room instead — modelled, lit, and dressed at true scale,

@@ -1,6 +1,6 @@
-# Rumiva
+# The First Step Interiors
 
-Interior design + immersive 3D — [rumiva.in](https://rumiva.in)
+Interior design + immersive 3D Studio.
 
 A [Next.js](https://nextjs.org) app bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

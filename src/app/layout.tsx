@@ -21,10 +21,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://rumiva.in";
-const SITE_TITLE = "Rumiva — Interior Design + Immersive 3D";
+const SITE_URL = "https://thefirststepinteriors.com";
+const SITE_TITLE = "The First Step Interiors — Interior Design Studio + Immersive 3D";
 const SITE_DESCRIPTION =
-  "Rumiva brings spaces to life before they are built. See the space. Explore the possibilities. Design your version.";
+  "The First Step Interiors brings spaces to life before they are built. See the space. Explore the possibilities. Design your vision.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Rumiva",
+    siteName: "The First Step Interiors",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },

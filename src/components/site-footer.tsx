@@ -78,58 +78,34 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden bg-charcoal text-ivory">
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
-        {/* Top: brand + newsletter */}
-        <div className="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <div className="space-y-6">
+        {/* Top: brand */}
+        <div className="border-b border-white/10 py-14">
+          <div className="flex flex-col gap-6 max-w-2xl">
             <Link
               href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Rumiva — home"
+              className="flex items-center gap-3"
+              aria-label="The First Step Interiors — home"
             >
               <Image
                 src="/logo/studio_s_mark_transparent_dark_background_version.png"
-                alt="Rumiva"
+                alt="The First Step Interiors"
                 width={44}
                 height={48}
-                className="h-8 w-auto"
+                className="h-9 w-auto"
               />
               <span className="flex flex-col leading-none">
-                <span className="text-base font-medium tracking-[0.32em]">
-                  RUMIVA
+                <span className="text-lg font-medium tracking-[0.16em]">
+                  THE FIRST STEP
                 </span>
-                <span className="mt-1 text-[0.55rem] uppercase tracking-[0.26em] text-ivory/50">
-                  Interior Design + 3D
+                <span className="mt-1 text-[0.6rem] uppercase tracking-[0.26em] text-ivory/50">
+                  Interiors + 3D Studio
                 </span>
               </span>
             </Link>
-            <p className="max-w-sm text-pretty text-sm leading-relaxed text-ivory/60">
-              We bring spaces to life before they are built — a premium studio
+            <p className="text-pretty text-sm leading-relaxed text-ivory/60">
+              The First Step Interiors brings spaces to life before they are built — a premium studio
               practice pairing interior design with immersive 3D visualization.
             </p>
-          </div>
-
-          <div className="space-y-4">
-            <h3 className="text-sm font-medium">Design notes, in your inbox</h3>
-            <p className="text-sm text-ivory/60">
-              Occasional guides on materials, light, and living well. No noise.
-            </p>
-            <form className="flex max-w-md items-center gap-2 rounded-full border border-white/15 bg-white/5 p-1.5 pl-5">
-              <Mail className="size-4 shrink-0 text-ivory/50" />
-              <input
-                type="email"
-                required
-                placeholder="you@email.com"
-                aria-label="Email address"
-                className="min-w-0 flex-1 bg-transparent text-sm text-ivory placeholder:text-ivory/40 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ivory px-4 py-2 text-sm font-medium text-charcoal transition-transform duration-300 hover:-translate-y-px"
-              >
-                Subscribe
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </button>
-            </form>
           </div>
         </div>
 
@@ -162,28 +138,28 @@ export function SiteFooter() {
             <ul className="space-y-3 text-sm text-ivory/70">
               <li>
                 <a
-                  href="tel:+911800000000"
+                  href="tel:+914431536968"
                   className="flex items-center gap-2.5 transition-colors hover:text-ivory"
                 >
                   <Phone className="size-4 shrink-0 text-ivory/40" />
-                  +91 1800 000 000
+                  +91 44 3153 6968
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:hello@rumiva.in"
+                  href="mailto:vijaydirector@umshiv.com"
                   className="flex items-center gap-2.5 transition-colors hover:text-ivory"
                 >
                   <Mail className="size-4 shrink-0 text-ivory/40" />
-                  hello@rumiva.in
+                  vijaydirector@umshiv.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-ivory/40" />
                 <span>
-                  Design Studio, Indiranagar
+                  Flat No. 27, 1st Street, Kothari Nagar,
                   <br />
-                  Bengaluru, 560038
+                  Ramapuram, Chennai 600089
                 </span>
               </li>
             </ul>
@@ -192,9 +168,13 @@ export function SiteFooter() {
 
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-6 border-t border-white/10 py-8 sm:flex-row">
-          <p className="text-xs text-ivory/50">
-            © {2026} Rumiva Design Studio. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ivory/50">
+            <span>© {2026} The First Step Interiors. All rights reserved.</span>
+            <span className="hidden sm:inline text-white/20">·</span>
+            <span className="text-ivory/70 font-medium">
+              Developed by <span className="text-white font-semibold tracking-wide">Axiino</span>
+            </span>
+          </div>
 
           <div className="flex items-center gap-4">
             {SOCIALS.map((s) => (

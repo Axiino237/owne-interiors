@@ -365,7 +365,7 @@ const services: Service[] = [
       },
       {
         q: "Can we white-label the output for our clients?",
-        a: "Yes. Plenty of our visualization work goes out under another studio's name. No Rumiva branding appears on deliverables unless you ask for it.",
+        a: "Yes. Plenty of our visualization work goes out under another studio's name. No The First Step Interiors branding appears on deliverables unless you ask for it.",
       },
       {
         q: "What counts as a revision?",
